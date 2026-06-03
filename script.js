@@ -30,17 +30,18 @@ async function getWeather(city) {
                 });
             });
 
-            document.querySelectorAll(".Error").forEach(msg => {
-                msg.textContent = "Write your correct city";
-                msg.style.color = "orange";
-                msg.style.width = "300";
-                msg.style.fontSize = "17px"
-                msg.style.textalign = "center"
+       document.querySelectorAll(".Error").forEach(msg => {
+           msg.textContent = "Write your correct city";
+           msg.style.color = "orange";
+           msg.style.width = "200px";
+           msg.style.fontSize = "17px";
+           msg.style.textAlign = "center";
+           msg.style.display = "block";
 
-                msg.onclick = () => {
-                    msg.textContent = ""; 
-                };
-            });
+               msg.onclick = () => {
+               msg.textContent = "";
+    };
+});
 
 let searchBtn = document.querySelector(".Search");
 
