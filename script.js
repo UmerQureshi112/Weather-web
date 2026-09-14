@@ -77,14 +77,27 @@ searchBtn.addEventListener("click", () => {
     }
 }
 // search input
+let weaterCity = document.querySelector(".weaterCity h1")
 document.querySelectorAll(".City-Name").forEach(inputBox => {
     inputBox.nextElementSibling?.addEventListener("click", () => {
         const cityName = inputBox.value.trim();
-        if (cityName) getWeather(cityName);
-        inputBox.value = ""
+        if (cityName){  
+         getWeather(cityName);
         inputBox.style.outline = "none"
+        weaterCity.textContent = inputBox.value
+         localStorage.setItem("city", cityName);
+        inputBox.value = ""
+        }
+
     });
-});
+}); 
+
+   const savedCity = localStorage.getItem("city");
+            if (savedCity) {
+                getWeather(savedCity);
+                weaterCity.textContent = savedCity;
+            }
+
 // Top menu buttons
 document.getElementById("east").addEventListener("click", () => getWeather("India"));
 document.getElementById("west").addEventListener("click", () => getWeather("Saudi-Arabia"));
