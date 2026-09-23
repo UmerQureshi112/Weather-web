@@ -85,18 +85,13 @@ document.querySelectorAll(".City-Name").forEach(inputBox => {
          getWeather(cityName);
         inputBox.style.outline = "none"
         weaterCity.textContent = inputBox.value
-         localStorage.setItem("city", cityName);
         inputBox.value = ""
         }
 
     });
 }); 
 
-   const savedCity = localStorage.getItem("city");
-            if (savedCity) {
-                getWeather(savedCity);
-                weaterCity.textContent = savedCity;
-            }
+
 
 // Top menu buttons
 document.getElementById("east").addEventListener("click", () => getWeather("India"));
